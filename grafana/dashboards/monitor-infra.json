@@ -1,0 +1,53 @@
+{
+  "title": "Monitor Infra",
+  "uid": "monitor-infra",
+  "schemaVersion": 39,
+  "version": 1,
+  "refresh": "5s",
+  "time": { "from": "now-15m", "to": "now" },
+  "panels": [
+    {
+      "id": 1, "type": "timeseries", "title": "CPU %",
+      "gridPos": { "x": 0, "y": 0, "w": 12, "h": 8 },
+      "datasource": { "type": "grafana-postgresql-datasource", "uid": "monitor-db" },
+      "fieldConfig": { "defaults": { "unit": "percent", "min": 0, "max": 100 }, "overrides": [] },
+      "targets": [{
+        "refId": "A", "editorMode": "code", "format": "time_series", "rawQuery": true,
+        "datasource": { "type": "grafana-postgresql-datasource", "uid": "monitor-db" },
+        "rawSql": "SELECT collected_at AS time, host AS metric, cpu_percent AS value FROM metrics WHERE $__timeFilter(collected_at) ORDER BY 1"
+      }]
+    },
+    {
+      "id": 2, "type": "timeseries", "title": "Memória %",
+      "gridPos": { "x": 12, "y": 0, "w": 12, "h": 8 },
+      "datasource": { "type": "grafana-postgresql-datasource", "uid": "monitor-db" },
+      "fieldConfig": { "defaults": { "unit": "percent", "min": 0, "max": 100 }, "overrides": [] },
+      "targets": [{
+        "refId": "A", "editorMode": "code", "format": "time_series", "rawQuery": true,
+        "datasource": { "type": "grafana-postgresql-datasource", "uid": "monitor-db" },
+        "rawSql": "SELECT collected_at AS time, host AS metric, mem_percent AS value FROM metrics WHERE $__timeFilter(collected_at) ORDER BY 1"
+      }]
+    },
+    {
+      "id": 3, "type": "timeseries", "title": "Disco %",
+      "gridPos": { "x": 0, "y": 8, "w": 12, "h": 8 },
+      "datasource": { "type": "grafana-postgresql-datasource", "uid": "monitor-db" },
+      "fieldConfig": { "defaults": { "unit": "percent", "min": 0, "max": 100 }, "overrides": [] },
+      "targets": [{
+        "refId": "A", "editorMode": "code", "format": "time_series", "rawQuery": true,
+        "datasource": { "type": "grafana-postgresql-datasource", "uid": "monitor-db" },
+        "rawSql": "SELECT collected_at AS time, host AS metric, disk_percent AS value FROM metrics WHERE $__timeFilter(collected_at) ORDER BY 1"
+      }]
+    },
+    {
+      "id": 4, "type": "table", "title": "Últimos alertas",
+      "gridPos": { "x": 12, "y": 8, "w": 12, "h": 8 },
+      "datasource": { "type": "grafana-postgresql-datasource", "uid": "monitor-db" },
+      "targets": [{
+        "refId": "A", "editorMode": "code", "format": "table", "rawQuery": true,
+        "datasource": { "type": "grafana-postgresql-datasource", "uid": "monitor-db" },
+        "rawSql": "SELECT created_at AS time, host, metric, value, threshold FROM alerts ORDER BY created_at DESC LIMIT 20"
+      }]
+    }
+  ]
+}
