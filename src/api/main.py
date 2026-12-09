@@ -6,8 +6,8 @@ from pydantic import BaseModel, ConfigDict
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
-from src.db.database import SessionLocal
 from src.api.alerts import check_alerts
+from src.db.database import SessionLocal
 from src.db.models import AlertRecord, MetricRecord
 
 app = FastAPI(title="Monitor Infra")
