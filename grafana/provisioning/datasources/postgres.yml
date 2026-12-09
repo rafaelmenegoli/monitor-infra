@@ -6,12 +6,12 @@ datasources:
     type: postgres
     access: proxy
     url: db:5432
-    user: monitor
+    user: $POSTGRES_USER
     isDefault: true
     secureJsonData:
-      password: monitor123
+      password: $POSTGRES_PASSWORD
     jsonData:
-      database: monitor
+      database: $POSTGRES_DB
       sslmode: disable
       postgresVersion: 1600
       timescaledb: false
